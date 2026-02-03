@@ -1,0 +1,43 @@
+SISTEMA DE GESTIÓN DE TAXIS - RUTA QUILLÓN
+===============================================
+
+🚀 INSTALACIÓN RÁPIDA:
+1. Ejecutar "INSTALAR.bat" como Administrador
+2. Seguir las instrucciones en pantalla
+3. Buscar "Gestión Taxis" en el menú inicio
+
+📋 INSTALACIÓN MANUAL:
+1. Crear carpeta: C:\GestionTaxis
+2. Copiar "GestionTaxisRutaQuillon.exe" a esa carpeta
+3. Doble clic en el archivo para ejecutar
+
+✅ VERIFICAR INSTALACIÓN:
+- La aplicación debe abrir sin errores
+- Se puede agregar móviles escribiendo números
+- Se puede arrastrar móviles entre paraderos
+- El cronómetro funciona correctamente
+
+🔧 SOLUCIÓN DE PROBLEMAS:
+
+❌ "No se puede ejecutar el archivo"
+   → Clic derecho → Propiedades → Desbloquear
+
+❌ "Falta MSVCR140.dll"
+   → Instalar Microsoft Visual C++ Redistributable
+
+❌ "Error de permisos"
+   → Ejecutar como Administrador la primera vez
+
+📁 ARCHIVOS IMPORTANTES:
+- GestionTaxisRutaQuillon.exe (Aplicación principal)
+- taxis.db (Base de datos - se crea automáticamente)
+
+💾 BACKUP:
+- Respaldar el archivo "taxis.db" regularmente
+- Contiene todos los datos de móviles y estados
+
+📞 SOPORTE:
+Para problemas técnicos, contactar al administrador del sistema.
+
+VERSIÓN: 1.0
+FECHA: Febrero 2026
