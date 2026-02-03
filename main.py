@@ -195,15 +195,15 @@ class TaxiApp:
     def reportar_movil(self, id_movil):
         if not id_movil: return
         ahora = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
-        self.db_execute("INSERT OR REPLACE INTO moviles VALUES (?, 'DISPONIBLE', 0, ?)", (id_movil, ahora))
+        self.db_execute("INSERT OR REPLACE INTO moviles (id_movil, estado, paradero_id, ultimo_reporte, tiempo_pausado) VALUES (?, 'DISPONIBLE', 0, ?, 0)", (id_movil, ahora))
         self.new_movil_input.value = ""
         self.actualizar_tablero()
 
     def cambiar_estado(self, id_movil, nuevo_estado, paradero=0):
         if nuevo_estado == "VIAJE":
-            # Marcar como disponible con timestamp actualizado en lugar de eliminar
+            # Marcar como disponible con timestamp actualizado en lugar de eliminar, resetear tiempo_pausado
             ahora = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
-            self.db_execute("UPDATE moviles SET estado = 'DISPONIBLE', paradero_id = 0, ultimo_reporte = ? WHERE id_movil = ?", (ahora, id_movil))
+            self.db_execute("UPDATE moviles SET estado = 'DISPONIBLE', paradero_id = 0, ultimo_reporte = ?, tiempo_pausado = 0 WHERE id_movil = ?", (ahora, id_movil))
         else:
             self.db_execute("UPDATE moviles SET estado = ?, paradero_id = ? WHERE id_movil = ?", (nuevo_estado, paradero, id_movil))
         self.actualizar_tablero()
@@ -224,8 +224,8 @@ class TaxiApp:
                 except:
                     self.db_execute("UPDATE moviles SET estado = ? WHERE id_movil = ?", ("STANDBY", id_movil))
         else:
-            # Reanudar: cambiar a DISPONIBLE y actualizar timestamp
-            self.db_execute("UPDATE moviles SET estado = ?, ultimo_reporte = ? WHERE id_movil = ?", 
+            # Reanudar: cambiar a DISPONIBLE y actualizar timestamp, resetear tiempo_pausado
+            self.db_execute("UPDATE moviles SET estado = ?, ultimo_reporte = ?, tiempo_pausado = 0 WHERE id_movil = ?", 
                           ("DISPONIBLE", datetime.now().strftime("%Y-%m-%d %H:%M:%S"), id_movil))
         self.actualizar_tablero()
 

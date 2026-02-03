@@ -28,9 +28,14 @@ SISTEMA DE GESTIÓN DE TAXIS - RUTA QUILLÓN
 ❌ "Error de permisos"
    → Ejecutar como Administrador la primera vez
 
+❌ "table moviles has 5 columns but 4 values were supplied"
+   → Ejecutar "SOLUCIONADOR.bat" para limpiar base de datos corrupta
+   → O eliminar manualmente el archivo "taxis.db"
+
 📁 ARCHIVOS IMPORTANTES:
 - GestionTaxisRutaQuillon.exe (Aplicación principal)
 - taxis.db (Base de datos - se crea automáticamente)
+- SOLUCIONADOR.bat (Arregla problemas de base de datos)
 
 💾 BACKUP:
 - Respaldar el archivo "taxis.db" regularmente
@@ -39,5 +44,5 @@ SISTEMA DE GESTIÓN DE TAXIS - RUTA QUILLÓN
 📞 SOPORTE:
 Para problemas técnicos, contactar al administrador del sistema.
 
-VERSIÓN: 1.0
+VERSIÓN: 1.1 (Corregido error de base de datos)
 FECHA: Febrero 2026
