@@ -16,6 +16,7 @@ SISTEMA DE GESTIÓN DE TAXIS - RUTA QUILLÓN
 - Se puede agregar móviles escribiendo números
 - Se puede arrastrar móviles entre paraderos
 - El cronómetro funciona correctamente
+- Pausa/Reanudación mantiene el tiempo acumulado
 
 🔧 SOLUCIÓN DE PROBLEMAS:
 
@@ -32,6 +33,9 @@ SISTEMA DE GESTIÓN DE TAXIS - RUTA QUILLÓN
    → Ejecutar "SOLUCIONADOR.bat" para limpiar base de datos corrupta
    → O eliminar manualmente el archivo "taxis.db"
 
+❌ "El cronómetro vuelve a 0 al reanudar"
+   → Usar la versión 1.2 corregida del ejecutable
+
 📁 ARCHIVOS IMPORTANTES:
 - GestionTaxisRutaQuillon.exe (Aplicación principal)
 - taxis.db (Base de datos - se crea automáticamente)
@@ -41,8 +45,15 @@ SISTEMA DE GESTIÓN DE TAXIS - RUTA QUILLÓN
 - Respaldar el archivo "taxis.db" regularmente
 - Contiene todos los datos de móviles y estados
 
+🎯 FUNCIONALIDADES:
+- ⏸️ Pausar cronómetro: mantiene tiempo acumulado
+- ▶️ Reanudar: continúa desde tiempo pausado
+- 📤 Enviar a viaje: resetea cronómetro
+- 🗑️ Eliminar móvil: quita del sistema
+- 🔄 Ordenamiento automático por tiempo de espera
+
 📞 SOPORTE:
 Para problemas técnicos, contactar al administrador del sistema.
 
-VERSIÓN: 1.1 (Corregido error de base de datos)
+VERSIÓN: 1.2 (Corregida funcionalidad de pausa)
 FECHA: Febrero 2026

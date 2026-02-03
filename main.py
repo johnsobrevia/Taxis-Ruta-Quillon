@@ -1,7 +1,7 @@
 import flet as ft
 import flet
 import sqlite3
-from datetime import datetime
+from datetime import datetime, timedelta
 import asyncio
 
 # --- CONFIGURACIÓN DE PARADEROS ---
@@ -224,9 +224,19 @@ class TaxiApp:
                 except:
                     self.db_execute("UPDATE moviles SET estado = ? WHERE id_movil = ?", ("STANDBY", id_movil))
         else:
-            # Reanudar: cambiar a DISPONIBLE y actualizar timestamp, resetear tiempo_pausado
-            self.db_execute("UPDATE moviles SET estado = ?, ultimo_reporte = ?, tiempo_pausado = 0 WHERE id_movil = ?", 
-                          ("DISPONIBLE", datetime.now().strftime("%Y-%m-%d %H:%M:%S"), id_movil))
+            # Reanudar: calcular nuevo ultimo_reporte para que continúe el cronómetro
+            cursor = self.db_execute("SELECT tiempo_pausado FROM moviles WHERE id_movil = ?", (id_movil,))
+            result = cursor.fetchone()
+            if result:
+                tiempo_pausado = result[0] or 0
+                # Calcular nuevo timestamp: ahora - tiempo_pausado_en_segundos
+                ahora = datetime.now()
+                nuevo_inicio = ahora - timedelta(seconds=tiempo_pausado)
+                self.db_execute("UPDATE moviles SET estado = ?, ultimo_reporte = ?, tiempo_pausado = 0 WHERE id_movil = ?", 
+                              ("DISPONIBLE", nuevo_inicio.strftime("%Y-%m-%d %H:%M:%S"), id_movil))
+            else:
+                self.db_execute("UPDATE moviles SET estado = ?, ultimo_reporte = ?, tiempo_pausado = 0 WHERE id_movil = ?", 
+                              ("DISPONIBLE", datetime.now().strftime("%Y-%m-%d %H:%M:%S"), id_movil))
         self.actualizar_tablero()
 
     def eliminar_taxi(self, id_movil):
@@ -334,4 +344,4 @@ class TaxiApp:
         self.actualizar_tablero()
 
 if __name__ == "__main__":
-    flet.run(main=TaxiApp)
+    ft.app(target=TaxiApp)
