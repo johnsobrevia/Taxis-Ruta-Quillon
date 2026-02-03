@@ -138,10 +138,10 @@ class TaxiApp:
             content=ft.Card(
                 elevation=6,
                 opacity=opacity_card,
-                bgcolor=bgcolor_card,
                 content=ft.Container(
                     padding=10, width=160,
-                    border=ft.Border.all(2, color_neon),
+                    bgcolor=bgcolor_card,
+                    border=ft.border.all(2, color_neon),
                     border_radius=8,
                     content=ft.Column([
                         ft.Row([
